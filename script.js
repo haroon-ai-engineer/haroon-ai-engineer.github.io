@@ -256,17 +256,6 @@
     const btn  = form.querySelector('button[type=submit]');
     const action = form.getAttribute('action') || '';
 
-    // If Formspree ID not yet configured, show friendly reminder
-    if (action.includes('YOUR_FORM_ID')) {
-      btn.innerHTML = '<i class="fas fa-exclamation-circle"></i> Set your Formspree ID first!';
-      btn.style.background = 'linear-gradient(135deg,#f59e0b,#ef4444)';
-      setTimeout(() => {
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
-        btn.style.background = '';
-      }, 3000);
-      return;
-    }
-
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     btn.disabled = true;
 
@@ -294,6 +283,19 @@
         btn.disabled = false;
       }, 3500);
     }
+  });
+}());
+
+/* ─── Project external links — force open ────────── */
+(function initProjectLinks() {
+  document.querySelectorAll('.project-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    link.addEventListener('click', function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      window.open(href, '_blank', 'noopener,noreferrer');
+    });
   });
 }());
 
