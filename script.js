@@ -122,10 +122,10 @@
   const el    = document.getElementById('role-dynamic');
   const roles = [
     'Computer Vision Systems.',
-    'Agentic AI Solutions.',
-    'LLM-Powered Chatbots.',
+    'Distant Object Detection.',
+    'Driver Monitoring Systems.',
+    'Secure Text-to-SQL Assistants.',
     'Detection & Segmentation.',
-    'AI Automation Workflows.',
     'End-to-End ML Pipelines.',
   ];
   let roleIdx = 0;
